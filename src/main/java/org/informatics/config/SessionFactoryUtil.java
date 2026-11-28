@@ -4,6 +4,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.service.ServiceRegistry;
+import org.informatics.data.*;
 
 
 public class SessionFactoryUtil {
@@ -12,6 +13,13 @@ public class SessionFactoryUtil {
     public static SessionFactory getSessionFactory() {
         if (sessionFactory == null) {
             Configuration configuration = new Configuration();
+            configuration.addAnnotatedClass(Company.class);
+            configuration.addAnnotatedClass(Apartment.class);
+            configuration.addAnnotatedClass(Building.class);
+            configuration.addAnnotatedClass(Employee.class);
+            configuration.addAnnotatedClass(Fees.class);
+            configuration.addAnnotatedClass(Owner.class);
+            configuration.addAnnotatedClass(Resident.class);
             // EXAMPLES !!!! configuration.addAnnotatedClass(Company.class);
             //configuration.addAnnotatedClass(Employee.class);
             ServiceRegistry serviceRegistry = new StandardServiceRegistryBuilder()
