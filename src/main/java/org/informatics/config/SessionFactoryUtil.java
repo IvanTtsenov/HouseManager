@@ -20,8 +20,6 @@ public class SessionFactoryUtil {
             configuration.addAnnotatedClass(Fees.class);
             configuration.addAnnotatedClass(Owner.class);
             configuration.addAnnotatedClass(Resident.class);
-            // EXAMPLES !!!! configuration.addAnnotatedClass(Company.class);
-            //configuration.addAnnotatedClass(Employee.class);
             ServiceRegistry serviceRegistry = new StandardServiceRegistryBuilder()
                     .applySettings(configuration.getProperties())
                     .build();

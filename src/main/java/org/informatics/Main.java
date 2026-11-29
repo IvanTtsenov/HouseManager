@@ -1,7 +1,5 @@
 package org.informatics;
 
-import org.hibernate.Session;
-import org.informatics.config.SessionFactoryUtil;
 import org.informatics.dao.BuildingDao;
 import org.informatics.dao.CompanyDao;
 import org.informatics.dao.EmployeeDao;
