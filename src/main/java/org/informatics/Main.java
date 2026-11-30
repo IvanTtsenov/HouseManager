@@ -1,13 +1,7 @@
 package org.informatics;
 
-import org.informatics.dao.ApartmentDao;
-import org.informatics.dao.BuildingDao;
-import org.informatics.dao.CompanyDao;
-import org.informatics.dao.EmployeeDao;
-import org.informatics.data.Apartment;
-import org.informatics.data.Building;
-import org.informatics.data.Company;
-import org.informatics.data.Employee;
+import org.informatics.dao.*;
+import org.informatics.data.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -46,5 +40,15 @@ public class Main {
         apartment.setPets(3);
 
         ApartmentDao.createApartment(apartment, building.getId());
+
+        //Owners
+        Owner owner = new Owner();
+        owner.setFirstName("Petar");
+        owner.setLastName("Dimitrov");
+
+        OwnerDao.createOwner(owner);
+
+        // link the owner to the apartment
+        ApartmentDao.addOwner(apartment.getId(), owner.getId());
     }
 }
