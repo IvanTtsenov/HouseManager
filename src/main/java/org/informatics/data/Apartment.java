@@ -26,7 +26,6 @@ public class Apartment extends BaseEntity {
     @Column(name = "apartment_size", nullable = false, precision = 8, scale = 2)
     private BigDecimal apartmentSize;
 
-    /** Number of pets that use the common areas. */
     @Column(name = "pets", nullable = false, columnDefinition = "int default 0")
     private int pets;
 
@@ -34,11 +33,10 @@ public class Apartment extends BaseEntity {
     @JoinColumn(name = "building_id", nullable = false)
     private Building building;
 
-    @OneToMany(mappedBy = "apartment")
+    @OneToMany(mappedBy = "apartment", fetch = FetchType.LAZY, orphanRemoval = true)
     private Set<Resident> residents = new HashSet<>();
 
-    /** Owner_has_Apartment join table (many-to-many). */
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
     @JoinTable(name = "owner_has_apartment",
             joinColumns = @JoinColumn(name = "apartment_id"),
             inverseJoinColumns = @JoinColumn(name = "owner_id"))

@@ -16,15 +16,12 @@ import java.time.LocalDate;
 @Setter
 public class Fees extends BaseEntity {
 
-    /** Tariff per square metre of apartment area. */
     @Column(name = "price_per_area", nullable = false, precision = 10, scale = 2)
     private BigDecimal pricePerArea;
 
-    /** Extra amount per resident (older than 7) who uses the elevator. */
     @Column(name = "elevator_fee", nullable = false, precision = 10, scale = 2)
     private BigDecimal elevatorFee;
 
-    /** Extra amount per pet that uses the common areas. */
     @Column(name = "pet_fee", nullable = false, precision = 10, scale = 2)
     private BigDecimal petFee;
 

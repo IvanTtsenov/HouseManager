@@ -28,7 +28,6 @@ public class Employee extends BaseEntity {
     @JoinColumn(name = "company_id", nullable = false)
     private Company company;
 
-    /** Buildings this employee is responsible for (every building has exactly one employee). */
-    @OneToMany(mappedBy = "employee")
+    @OneToMany(mappedBy = "employee", fetch = FetchType.LAZY)
     private Set<Building> buildings = new HashSet<>();
 }

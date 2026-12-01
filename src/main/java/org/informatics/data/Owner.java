@@ -20,6 +20,6 @@ public class Owner extends BaseEntity {
     @Column(name = "last_name", nullable = false, length = 45)
     private String lastName;
 
-    @ManyToMany(mappedBy = "owners")
+    @ManyToMany(mappedBy = "owners", fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
     private Set<Apartment> apartments = new HashSet<>();
 }
