@@ -50,5 +50,14 @@ public class Main {
 
         // link the owner to the apartment
         ApartmentDao.addOwner(apartment.getId(), owner.getId());
+
+        //Residents
+        Resident resident = new Resident();
+        resident.setFirstName("Pesho");
+        resident.setLastName("Peshov");
+        resident.setBirthDate(LocalDate.of(1990, 4, 20));
+        resident.setUseElevator(true);
+
+        ResidentDao.createResident(resident, apartment.getId());
     }
 }
