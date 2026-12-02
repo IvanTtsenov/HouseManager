@@ -36,8 +36,8 @@ public class Building extends BaseEntity {
     private Company company;
 
     @OneToMany(mappedBy = "building", fetch = FetchType.LAZY, orphanRemoval = true)
-    private Set<Apartment> apartments = new HashSet<>();
+    private Set<Apartment> apartments;
 
     @OneToMany(mappedBy = "building", fetch = FetchType.LAZY, orphanRemoval = true)
-    private Set<Fees> fees = new HashSet<>();
+    private Set<Fees> fees;
 }

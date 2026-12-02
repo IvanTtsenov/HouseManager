@@ -18,8 +18,8 @@ public class Company extends BaseEntity {
     private String name;
 
     @OneToMany(mappedBy = "company", fetch = FetchType.LAZY, orphanRemoval = true)
-    private Set<Employee> employees = new HashSet<>();
+    private Set<Employee> employees;
 
     @OneToMany(mappedBy = "company", fetch = FetchType.LAZY, orphanRemoval = true)
-    private Set<Building> buildings = new HashSet<>();
+    private Set<Building> buildings;
 }

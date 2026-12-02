@@ -29,5 +29,5 @@ public class Employee extends BaseEntity {
     private Company company;
 
     @OneToMany(mappedBy = "employee", fetch = FetchType.LAZY)
-    private Set<Building> buildings = new HashSet<>();
+    private Set<Building> buildings;
 }

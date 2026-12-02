@@ -21,5 +21,5 @@ public class Owner extends BaseEntity {
     private String lastName;
 
     @ManyToMany(mappedBy = "owners", fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
-    private Set<Apartment> apartments = new HashSet<>();
+    private Set<Apartment> apartments;
 }

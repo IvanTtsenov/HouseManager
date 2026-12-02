@@ -59,5 +59,14 @@ public class Main {
         resident.setUseElevator(true);
 
         ResidentDao.createResident(resident, apartment.getId());
+
+        //Fees
+        Fees fee = new Fees();
+        fee.setPricePerArea(new BigDecimal("1.20"));
+        fee.setElevatorFee(new BigDecimal("5.00"));
+        fee.setPetFee(new BigDecimal("3.00"));
+        fee.setFromDate(LocalDate.of(2020, 1, 1));
+
+        FeesDao.createFees(fee, building.getId());
     }
 }

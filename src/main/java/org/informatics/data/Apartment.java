@@ -37,8 +37,5 @@ public class Apartment extends BaseEntity {
     private Set<Resident> residents = new HashSet<>();
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
-    @JoinTable(name = "owner_has_apartment",
-            joinColumns = @JoinColumn(name = "apartment_id"),
-            inverseJoinColumns = @JoinColumn(name = "owner_id"))
-    private Set<Owner> owners = new HashSet<>();
+    private Set<Owner> owners;
 }
