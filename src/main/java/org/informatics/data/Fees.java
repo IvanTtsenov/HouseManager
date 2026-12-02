@@ -1,13 +1,17 @@
 package org.informatics.data;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
+@AllArgsConstructor
+@NoArgsConstructor
 @Table(name = "fees",
         uniqueConstraints = @UniqueConstraint(name = "from_date_UNIQUE",
                 columnNames = {"building_id", "from_date"}))

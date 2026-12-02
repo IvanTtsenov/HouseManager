@@ -1,12 +1,16 @@
 package org.informatics.data;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
 
 @Entity
+@AllArgsConstructor
+@NoArgsConstructor
 @Table(name = "resident")
 @AttributeOverride(name = "id", column = @Column(name = "resident_id"))
 @Getter

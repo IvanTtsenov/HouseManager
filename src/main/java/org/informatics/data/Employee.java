@@ -1,7 +1,9 @@
 package org.informatics.data;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
@@ -9,6 +11,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
+@AllArgsConstructor
+@NoArgsConstructor
 @Table(name = "employee")
 @AttributeOverride(name = "id", column = @Column(name = "employee_id"))
 @Getter

@@ -1,7 +1,9 @@
 package org.informatics.data;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
@@ -13,6 +15,8 @@ import java.util.Set;
         uniqueConstraints = @UniqueConstraint(name = "apartment_number_UNIQUE",
                 columnNames = {"building_id", "apartment_number"}))
 @AttributeOverride(name = "id", column = @Column(name = "apartment_id"))
+@AllArgsConstructor
+@NoArgsConstructor
 @Getter
 @Setter
 public class Apartment extends BaseEntity {
