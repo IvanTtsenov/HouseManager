@@ -29,6 +29,17 @@ public class ResidentDao {
                         .getResultList());
     }
 
+    public static List<Resident> getResidentsSortedByName() {
+        return SessionFactoryUtil.getSessionFactory().fromSession(session ->
+                session.createQuery("SELECT r FROM Resident r ORDER BY r.firstName, r.lastName", Resident.class)
+                        .getResultList());
+    }
+
+    public static List<Resident> getResidentsSortedByAge() {
+        return SessionFactoryUtil.getSessionFactory().fromSession(session ->
+                session.createQuery("SELECT r FROM Resident r ORDER BY r.birthDate DESC", Resident.class)
+                        .getResultList());
+    }
 
     public static List<Resident> getResidentsByApartment(long apartmentId) {
         return SessionFactoryUtil.getSessionFactory().fromSession(session ->

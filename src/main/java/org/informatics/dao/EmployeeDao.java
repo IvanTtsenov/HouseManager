@@ -42,6 +42,12 @@ public class EmployeeDao {
                         .getResultList());
     }
 
+    public static List<Employee> getEmployeesSortedByName() {
+        return SessionFactoryUtil.getSessionFactory().fromSession(session ->
+                session.createQuery("SELECT e FROM Employee e ORDER BY e.firstName, e.lastName", Employee.class)
+                        .getResultList());
+    }
+
     public static Employee getEmployeeWithFewestBuildings(long companyId) {
         return SessionFactoryUtil.getSessionFactory().fromSession(session ->
                 session.createQuery("SELECT e FROM Employee e " +

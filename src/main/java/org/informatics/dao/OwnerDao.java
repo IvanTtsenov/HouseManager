@@ -31,6 +31,12 @@ public class OwnerDao {
                         .getResultList());
     }
 
+    public static List<Owner> getOwnersSortedByName() {
+        return SessionFactoryUtil.getSessionFactory().fromSession(session ->
+                session.createQuery("SELECT o FROM Owner o ORDER BY o.firstName, o.lastName", Owner.class)
+                        .getResultList());
+    }
+
     public static void updateOwner(long id, Owner owner) {
         SessionFactoryUtil.getSessionFactory().inTransaction(session -> {
             Owner existing = session.find(Owner.class, id);
