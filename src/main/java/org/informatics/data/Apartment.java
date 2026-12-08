@@ -1,10 +1,7 @@
 package org.informatics.data;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.util.HashSet;
@@ -19,6 +16,8 @@ import java.util.Set;
 @NoArgsConstructor
 @Getter
 @Setter
+@ToString(callSuper = true)
+
 public class Apartment extends BaseEntity {
 
     @Column(name = "floor", nullable = false)

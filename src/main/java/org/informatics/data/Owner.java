@@ -1,10 +1,7 @@
 package org.informatics.data;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -16,6 +13,8 @@ import java.util.Set;
 @AttributeOverride(name = "id", column = @Column(name = "owner_id"))
 @Getter
 @Setter
+@ToString(callSuper = true)
+
 public class Owner extends BaseEntity {
 
     @Column(name = "first_name", nullable = false, length = 45)

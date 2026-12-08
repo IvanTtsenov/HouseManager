@@ -1,10 +1,8 @@
 package org.informatics.data;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import jakarta.validation.constraints.*;
+import lombok.*;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -16,8 +14,11 @@ import java.util.Set;
 @AttributeOverride(name = "id", column = @Column(name = "company_id"))
 @Getter
 @Setter
-public class Company extends BaseEntity {
+@ToString(callSuper = true)
 
+public class Company extends BaseEntity {
+    @NotBlank(message = "Company must have a name!")
+    @Size(max = 255)
     @Column(name = "name", nullable = false, length = 255)
     private String name;
 

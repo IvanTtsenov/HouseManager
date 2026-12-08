@@ -1,10 +1,7 @@
 package org.informatics.data;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.util.HashSet;
@@ -17,6 +14,7 @@ import java.util.Set;
 @AttributeOverride(name = "id", column = @Column(name = "building_id"))
 @Getter
 @Setter
+@ToString(callSuper = true)
 public class Building extends BaseEntity {
 
     @Column(name = "address", nullable = false, length = 255)
