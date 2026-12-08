@@ -38,10 +38,6 @@ public class ApartmentDao {
                         .getResultList());
     }
 
-    /**
-     * Apartments of a building with their residents already loaded,
-     * so they can be used after the session is closed (e.g. to calculate fees).
-     */
     public static List<Apartment> getApartmentsByBuildingWithResidents(long buildingId) {
         return SessionFactoryUtil.getSessionFactory().fromSession(session ->
                 session.createQuery("SELECT DISTINCT a FROM Apartment a " +
