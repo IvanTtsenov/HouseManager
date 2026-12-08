@@ -11,14 +11,14 @@ public class Main {
 
         //Companies
         Company company = new Company();
-        company.setName("Netflix");
+        company.setName("Microsoft");
         CompanyDao.createCompany(company);
 
         //Employees
         Employee employee = new Employee();
         employee.setFirstName("Pesho");
         employee.setLastName("Peshov");
-        employee.setHireDate(LocalDate.of(2008, 1, 16));
+        employee.setHireDate(LocalDate.of(2018, 1, 16));
         EmployeeDao.createEmployee(employee, company.getId());
 
         //Buildings
