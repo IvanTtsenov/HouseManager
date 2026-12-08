@@ -1,13 +1,37 @@
 package org.informatics.dao;
 
+import org.informatics.data.Company;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
+import static org.informatics.config.SessionFactoryUtil.sessionFactory;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CompanyDaoTest {
 
+    @BeforeEach
+    void initTests(){
+        sessionFactory.getSchemaManager().truncateMappedObjects();
+    }
+
+    @AfterEach
+    void endTests(){
+        sessionFactory.getSchemaManager().truncateMappedObjects();
+    }
+
     @Test
-    void createCompany() {
+    public void checkIfCompanyFollowsValidationConstraintsWhenCreated(){
+        Company company = Company.builder()
+                .name("Microsoft")
+                .build();
+
+        CompanyDao.createCompany(company);
+        List<Company> companies = CompanyDao.getCompanies();
+        assertEquals(1,companies.getFirst().getId());
+        assertEquals("Microsoft", companies.getFirst().getName());
     }
 
     @Test

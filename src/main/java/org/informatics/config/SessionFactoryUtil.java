@@ -8,7 +8,7 @@ import org.informatics.data.*;
 
 
 public class SessionFactoryUtil {
-    private static SessionFactory sessionFactory;
+    public static SessionFactory sessionFactory;
 
     public static SessionFactory getSessionFactory() {
         if (sessionFactory == null) {

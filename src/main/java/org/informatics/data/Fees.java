@@ -17,6 +17,7 @@ import java.time.LocalDate;
 @Getter
 @Setter
 @ToString(callSuper = true)
+@Builder
 public class Fees extends BaseEntity {
 
     @NotNull(message = "Price per area is required!")

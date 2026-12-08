@@ -14,6 +14,7 @@ import java.util.Set;
 @Getter
 @Setter
 @ToString(callSuper = true)
+@Builder
 public class Owner extends BaseEntity {
 
     @NotBlank(message = "Owner must have a first name!")

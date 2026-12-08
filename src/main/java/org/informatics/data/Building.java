@@ -15,6 +15,7 @@ import java.util.Set;
 @Getter
 @Setter
 @ToString(callSuper = true)
+@Builder
 public class Building extends BaseEntity {
 
     @NotBlank(message = "Building must have an address!")

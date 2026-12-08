@@ -15,7 +15,7 @@ import java.util.Set;
 @Getter
 @Setter
 @ToString(callSuper = true)
-
+@Builder
 public class Employee extends BaseEntity {
 
     @NotBlank(message = "Employee must have a first name!")

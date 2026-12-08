@@ -14,6 +14,7 @@ import java.time.LocalDate;
 @Getter
 @Setter
 @ToString(callSuper = true)
+@Builder
 public class Resident extends BaseEntity {
 
     @NotBlank(message = "Resident must have a first name!")

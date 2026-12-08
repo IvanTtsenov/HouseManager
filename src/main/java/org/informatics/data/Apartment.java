@@ -17,6 +17,7 @@ import java.util.Set;
 @Getter
 @Setter
 @ToString(callSuper = true)
+@Builder
 public class Apartment extends BaseEntity {
 
     @Min(value = 0, message = "Floor cannot be negative!")

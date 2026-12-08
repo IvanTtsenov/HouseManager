@@ -14,6 +14,7 @@ import java.util.Set;
 @Getter
 @Setter
 @ToString(callSuper = true)
+@Builder
 public class Company extends BaseEntity {
 
     @NotBlank(message = "Company must have a name!")
