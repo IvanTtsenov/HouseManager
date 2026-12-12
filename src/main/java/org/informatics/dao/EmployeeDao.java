@@ -3,6 +3,7 @@ package org.informatics.dao;
 import org.informatics.config.SessionFactoryUtil;
 import org.informatics.data.Company;
 import org.informatics.data.Employee;
+import org.informatics.dto.EmployeeBuildingCountDto;
 
 import java.util.List;
 
@@ -78,5 +79,17 @@ public class EmployeeDao {
             }
             session.remove(existing);
         });
+    }
+
+    public static List<EmployeeBuildingCountDto> getEmployeesWithBuildingCount(long companyId) {
+        return SessionFactoryUtil.getSessionFactory().fromSession(session ->
+                session.createQuery("SELECT new org.informatics.dto.EmployeeBuildingCountDto(" +
+                                "e.id, e.firstName, e.lastName, COUNT(b)) " +
+                                "FROM Employee e LEFT JOIN e.buildings b " +
+                                "WHERE e.company.id = :companyId " +
+                                "GROUP BY e.id, e.firstName, e.lastName " +
+                                "ORDER BY COUNT(b) DESC, e.lastName", EmployeeBuildingCountDto.class)
+                        .setParameter("companyId", companyId)
+                        .getResultList());
     }
 }
