@@ -3,6 +3,7 @@ package org.informatics.dao;
 import org.informatics.config.SessionFactoryUtil;
 import org.informatics.data.Apartment;
 import org.informatics.data.Resident;
+import org.informatics.dto.ResidentDto;
 
 import java.util.List;
 
@@ -83,5 +84,29 @@ public class ResidentDao {
             }
             session.remove(existing);
         });
+    }
+
+    public static List<ResidentDto> getResidentDtosByBuildingSortedByName(long buildingId) {
+        return SessionFactoryUtil.getSessionFactory().fromSession(session ->
+                session.createQuery("SELECT new org.informatics.dto.ResidentDto(" +
+                                "r.id, r.firstName, r.lastName, r.birthDate, r.useElevator, " +
+                                "a.apartmentNumber, b.address) " +
+                                "FROM Resident r JOIN r.apartment a JOIN a.building b " +
+                                "WHERE b.id = :buildingId " +
+                                "ORDER BY r.firstName, r.lastName", ResidentDto.class)
+                        .setParameter("buildingId", buildingId)
+                        .getResultList());
+    }
+
+    public static List<ResidentDto> getResidentDtosByBuildingSortedByAge(long buildingId) {
+        return SessionFactoryUtil.getSessionFactory().fromSession(session ->
+                session.createQuery("SELECT new org.informatics.dto.ResidentDto(" +
+                                "r.id, r.firstName, r.lastName, r.birthDate, r.useElevator, " +
+                                "a.apartmentNumber, b.address) " +
+                                "FROM Resident r JOIN r.apartment a JOIN a.building b " +
+                                "WHERE b.id = :buildingId " +
+                                "ORDER BY r.birthDate DESC", ResidentDto.class)
+                        .setParameter("buildingId", buildingId)
+                        .getResultList());
     }
 }
