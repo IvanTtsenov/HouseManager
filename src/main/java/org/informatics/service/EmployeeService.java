@@ -61,7 +61,7 @@ public class EmployeeService {
     }
 
 
-    public static void dismissEmployee(long employeeId, long companyId) {
+    public static void fireEmployee(long employeeId, long companyId) {
         for (Building building : BuildingDao.getBuildingsByEmployee(employeeId)) {
             EmployeeBuildingCountDto receiver = EmployeeDao.getEmployeesWithBuildingCount(companyId).stream()
                     .filter(e -> e.getEmployeeId() != employeeId)
