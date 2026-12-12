@@ -60,4 +60,14 @@ public class FeesDao {
             session.remove(existing);
         });
     }
+
+    public static Fees getFeesValidOn(long buildingId, LocalDate date) {
+        return SessionFactoryUtil.getSessionFactory().fromSession(session ->
+                session.createQuery("SELECT f FROM Fees f WHERE f.building.id = :buildingId " +
+                                "AND f.fromDate <= :date ORDER BY f.fromDate DESC", Fees.class)
+                        .setParameter("buildingId", buildingId)
+                        .setParameter("date", date)
+                        .setMaxResults(1)
+                        .getSingleResultOrNull());
+    }
 }
