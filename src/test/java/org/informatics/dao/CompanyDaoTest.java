@@ -7,19 +7,19 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static org.informatics.config.SessionFactoryUtil.sessionFactory;
+import static org.informatics.config.SessionFactoryUtil.getSessionFactory;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CompanyDaoTest {
 
     @BeforeEach
     void initTests(){
-        sessionFactory.getSchemaManager().truncateMappedObjects();
+        getSessionFactory().getSchemaManager().truncateMappedObjects();
     }
 
     @AfterEach
     void endTests(){
-        sessionFactory.getSchemaManager().truncateMappedObjects();
+        getSessionFactory().getSchemaManager().truncateMappedObjects();
     }
 
     @Test
