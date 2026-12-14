@@ -5,6 +5,11 @@ import org.informatics.data.Apartment;
 import org.informatics.data.Building;
 import org.informatics.data.Owner;
 
+import org.informatics.dto.ApartmentInfoDto;
+import org.informatics.dto.ApartmentPaidDto;
+import org.informatics.dto.DueAmountDto;
+
+import java.math.BigDecimal;
 import java.util.List;
 
 
@@ -48,7 +53,6 @@ public class ApartmentDao {
                         .getResultList());
     }
 
-    /** One apartment with its residents already loaded, or null if it does not exist. */
     public static Apartment getApartmentWithResidents(long id) {
         return SessionFactoryUtil.getSessionFactory().fromSession(session ->
                 session.createQuery("SELECT a FROM Apartment a " +
@@ -114,5 +118,55 @@ public class ApartmentDao {
             }
             session.remove(existing);
         });
+    }
+
+
+    public static ApartmentInfoDto getApartmentInfo(long apartmentId) {
+        return SessionFactoryUtil.getSessionFactory().fromSession(session ->
+                session.createQuery("SELECT new org.informatics.dto.ApartmentInfoDto(" +
+                                "a.id, a.apartmentNumber, b.id, b.address, e.id, e.firstName, e.lastName, c.id, c.name) " +
+                                "FROM Apartment a JOIN a.building b JOIN b.employee e JOIN b.company c " +
+                                "WHERE a.id = :apartmentId", ApartmentInfoDto.class)
+                        .setParameter("apartmentId", apartmentId)
+                        .getSingleResultOrNull());
+    }
+
+    public static void addPayment(long apartmentId, BigDecimal amount) {
+        SessionFactoryUtil.getSessionFactory().inTransaction(session -> {
+            Apartment apartment = session.find(Apartment.class, apartmentId);
+            if (apartment == null) {
+                throw new IllegalArgumentException("Apartment with id " + apartmentId + " not found");
+            }
+            apartment.setTotalPaid(apartment.getTotalPaid().add(amount));
+        });
+    }
+
+    public static List<DueAmountDto> getRevenueByCompany() {
+        return SessionFactoryUtil.getSessionFactory().fromSession(session ->
+                session.createQuery("SELECT new org.informatics.dto.DueAmountDto(c.id, c.name, SUM(a.totalPaid)) " +
+                                "FROM Apartment a JOIN a.building b JOIN b.company c " +
+                                "GROUP BY c.id, c.name ORDER BY SUM(a.totalPaid) DESC", DueAmountDto.class)
+                        .getResultList());
+    }
+
+    public static List<ApartmentPaidDto> getPaidApartmentsByCompany(long companyId) {
+        return getPaidApartments("b.company.id", companyId);
+    }
+
+    public static List<ApartmentPaidDto> getPaidApartmentsByBuilding(long buildingId) {
+        return getPaidApartments("b.id", buildingId);
+    }
+
+    public static List<ApartmentPaidDto> getPaidApartmentsByEmployee(long employeeId) {
+        return getPaidApartments("b.employee.id", employeeId);
+    }
+
+    private static List<ApartmentPaidDto> getPaidApartments(String field, long id) {
+        return SessionFactoryUtil.getSessionFactory().fromSession(session ->
+                session.createQuery("SELECT new org.informatics.dto.ApartmentPaidDto(a.id, a.apartmentNumber, b.address, a.totalPaid) " +
+                                "FROM Apartment a JOIN a.building b WHERE " + field + " = :id AND a.totalPaid > 0 " +
+                                "ORDER BY b.address, a.apartmentNumber", ApartmentPaidDto.class)
+                        .setParameter("id", id)
+                        .getResultList());
     }
 }
