@@ -37,6 +37,11 @@ public class Apartment extends BaseEntity {
     @Column(name = "pets", nullable = false)
     private int pets;
 
+    @Builder.Default
+    @NotNull(message = "Total paid cannot be empty!")
+    @Column(name = "total_paid", nullable = false, precision = 8, scale = 2)
+    private BigDecimal totalPaid = BigDecimal.ZERO;
+
     @ToString.Exclude
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "building_id", nullable = false)
