@@ -32,6 +32,7 @@ public class EmployeeService {
     }
 
     public static List<Employee> getEmployees() {
+
         return EmployeeDao.getEmployees();
     }
 
@@ -40,6 +41,7 @@ public class EmployeeService {
     }
 
     public static List<Employee> getEmployeesSortedByName() {
+
         return EmployeeDao.getEmployeesSortedByName();
     }
 

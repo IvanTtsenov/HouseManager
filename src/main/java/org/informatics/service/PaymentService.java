@@ -62,7 +62,8 @@ public class PaymentService {
     }
 
     public static BigDecimal totalPaid(List<ApartmentPaidDto> apartments) {
-        return apartments.stream().map(ApartmentPaidDto::getTotalPaid).reduce(BigDecimal.ZERO, BigDecimal::add);
+        return apartments.stream().
+                map(ApartmentPaidDto::getTotalPaid).reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
     private static void writeToFile(ApartmentInfoDto assignment, BigDecimal amount, LocalDate date) {

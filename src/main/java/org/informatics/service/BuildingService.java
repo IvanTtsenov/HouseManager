@@ -37,6 +37,7 @@ public class BuildingService {
     }
 
     public static void deleteBuilding(long id) {
+
         BuildingDao.deleteBuilding(id);
     }
 

@@ -29,10 +29,12 @@ public class OwnerService {
     }
 
     public static void deleteOwner(long id) {
+
         OwnerDao.deleteOwner(id);
     }
 
     public static List<Owner> getOwnersSortedByName() {
+
         return OwnerDao.getOwnersSortedByName();
     }
 

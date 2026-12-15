@@ -30,14 +30,17 @@ public class ResidentService {
     }
 
     public static void deleteResident(long id) {
+
         ResidentDao.deleteResident(id);
     }
 
     public static List<Resident> getResidentsSortedByName() {
+
         return ResidentDao.getResidentsSortedByName();
     }
 
     public static List<Resident> getResidentsSortedByAge() {
+
         return ResidentDao.getResidentsSortedByAge();
     }
 

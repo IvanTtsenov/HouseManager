@@ -44,14 +44,17 @@ public class ApartmentService {
     }
 
     public static void deleteApartment(long id) {
+
         ApartmentDao.deleteApartment(id);
     }
 
     public static void addOwner(long apartmentId, long ownerId) {
+
         ApartmentDao.addOwner(apartmentId, ownerId);
     }
 
     public static void removeOwner(long apartmentId, long ownerId) {
+
         ApartmentDao.removeOwner(apartmentId, ownerId);
     }
 }

@@ -28,6 +28,7 @@ public class CompanyService {
     }
 
     public static List<Company> getCompanies() {
+
         return CompanyDao.getCompanies();
     }
 
@@ -41,6 +42,7 @@ public class CompanyService {
     }
 
     public static void deleteCompany(long id) {
+
         CompanyDao.deleteCompany(id);
     }
 }
