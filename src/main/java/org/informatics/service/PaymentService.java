@@ -66,25 +66,25 @@ public class PaymentService {
     }
 
     private static void writeToFile(ApartmentInfoDto assignment, BigDecimal amount, LocalDate date) {
-        String line = String.join(";", date.toString(),
-                clean(assignment.getCompanyName()),
-                clean(assignment.getEmployeeFirstName() + " " + assignment.getEmployeeLastName()),
-                clean(assignment.getBuildingAddress()),
-                String.valueOf(assignment.getApartmentNumber()),
-                amount.toPlainString());
         try {
-            if (!Files.exists(FILE)) {
-                Files.writeString(FILE, HEADER + System.lineSeparator(), StandardCharsets.UTF_8,
-                        StandardOpenOption.CREATE);
-            }
-            Files.writeString(FILE, line + System.lineSeparator(), StandardCharsets.UTF_8,
-                    StandardOpenOption.CREATE, StandardOpenOption.APPEND);
-        } catch (IOException e) {
-            throw new UncheckedIOException("Cannot write to " + FILE + "!", e);
-        }
-    }
+            String line = date + ";"
+                    + assignment.getCompanyName() + ";"
+                    + assignment.getEmployeeFirstName() + " " + assignment.getEmployeeLastName() + ";"
+                    + assignment.getBuildingAddress() + ";"
+                    + assignment.getApartmentNumber() + ";"
+                    + amount.toPlainString();
 
-    private static String clean(String text) {
-        return text.replace(';', ',').replace('\n', ' ').replace('\r', ' ');
+            if (!Files.exists(FILE)) {
+                Files.writeString(FILE, HEADER + System.lineSeparator(), StandardCharsets.UTF_8);
+            }
+
+            Files.writeString(FILE, line + System.lineSeparator(),
+                    StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.APPEND);
+
+        } catch (IOException e) {
+            throw new UncheckedIOException("Cannot write to " + FILE, e);
+        }
     }
 }
