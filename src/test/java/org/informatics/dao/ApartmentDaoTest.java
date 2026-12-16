@@ -1,4 +1,3 @@
-
 package org.informatics.dao;
 
 import org.informatics.config.SessionFactoryUtil;
@@ -39,13 +38,6 @@ class ApartmentDaoTest {
     @AfterEach
     void endTests() {
         sessionFactory.getSchemaManager().truncateMappedObjects();
-    }
-
-    @AfterAll
-    static void close() {
-        if (sessionFactory != null) {
-            sessionFactory.close();
-        }
     }
 
     private long persistBuilding(String address) {
@@ -131,7 +123,7 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenApartment_whenCreate_thenApartmentIsSaved() {
+    public void checkIfApartmentIsSavedWhenCreated() {
         long buildingId = persistBuilding("Sofia");
 
         long apartmentId = persistApartment(buildingId, (short) 2, (short) 10);
@@ -144,7 +136,7 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenInvalidBuildingId_whenCreateApartment_thenThrowException() {
+    public void checkIfExceptionIsThrownWhenCreatingApartmentWithInvalidBuildingId() {
         Apartment apartment = Apartment.builder()
                 .floor((short) 1)
                 .apartmentNumber((short) 1)
@@ -158,7 +150,7 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenApartment_whenGetApartment_thenReturnApartment() {
+    public void checkIfApartmentIsReturnedWhenGettingExistingApartment() {
         long buildingId = persistBuilding("Sofia");
         long apartmentId = persistApartment(buildingId, (short) 1, (short) 5);
 
@@ -169,12 +161,12 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenInvalidId_whenGetApartment_thenReturnNull() {
+    public void checkIfNullIsReturnedWhenGettingApartmentWithInvalidId() {
         assertNull(ApartmentDao.getApartment(999));
     }
 
     @Test
-    public void givenApartments_whenGetApartments_thenReturnAllApartments() {
+    public void checkIfAllApartmentsAreReturnedWhenGettingApartments() {
         long buildingId = persistBuilding("Sofia");
 
         persistApartment(buildingId, (short) 1, (short) 1);
@@ -186,7 +178,7 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenApartments_whenGetByBuilding_thenReturnOrderedApartments() {
+    public void checkIfApartmentsAreOrderedWhenGettingByBuilding() {
         long buildingId = persistBuilding("Sofia");
         long anotherBuildingId = persistBuilding("Plovdiv");
 
@@ -203,7 +195,7 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenApartments_whenGetByBuildingWithResidents_thenReturnApartments() {
+    public void checkIfApartmentsAreReturnedWhenGettingByBuildingWithResidents() {
         long buildingId = persistBuilding("Sofia");
 
         persistApartment(buildingId, (short) 1, (short) 1);
@@ -217,7 +209,7 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenApartment_whenGetWithResidents_thenReturnApartment() {
+    public void checkIfApartmentIsReturnedWhenGettingByIdWithResidents() {
         long buildingId = persistBuilding("Sofia");
         long apartmentId = persistApartment(buildingId, (short) 1, (short) 1);
 
@@ -228,12 +220,12 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenInvalidId_whenGetApartmentWithResidents_thenReturnNull() {
+    public void checkIfNullIsReturnedWhenGettingApartmentWithResidentsWithInvalidId() {
         assertNull(ApartmentDao.getApartmentWithResidents(999));
     }
 
     @Test
-    public void givenApartments_whenCountByBuilding_thenReturnCorrectCount() {
+    public void checkIfCorrectCountIsReturnedWhenCountingApartmentsByBuilding() {
         long buildingId = persistBuilding("Sofia");
 
         persistApartment(buildingId, (short) 1, (short) 1);
@@ -243,7 +235,7 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenApartment_whenUpdate_thenSaveNewValues() {
+    public void checkIfNewValuesAreSavedWhenApartmentIsUpdated() {
         long buildingId = persistBuilding("Sofia");
         long apartmentId = persistApartment(buildingId, (short) 1, (short) 1);
 
@@ -265,7 +257,7 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenInvalidId_whenUpdateApartment_thenThrowException() {
+    public void checkIfExceptionIsThrownWhenUpdatingApartmentWithInvalidId() {
         Apartment apartment = Apartment.builder()
                 .floor((short) 1)
                 .apartmentNumber((short) 1)
@@ -278,7 +270,7 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenApartmentAndOwner_whenAddOwner_thenOwnerIsAdded() {
+    public void checkIfOwnerIsAddedWhenAddingOwnerToApartment() {
         long buildingId = persistBuilding("Sofia");
         long apartmentId = persistApartment(buildingId, (short) 1, (short) 1);
         long ownerId = persistOwner();
@@ -289,7 +281,7 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenInvalidApartmentId_whenAddOwner_thenThrowException() {
+    public void checkIfExceptionIsThrownWhenAddingOwnerToInvalidApartment() {
         long ownerId = persistOwner();
 
         assertThrows(IllegalArgumentException.class,
@@ -297,7 +289,7 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenApartmentWithOwner_whenRemoveOwner_thenOwnerIsRemoved() {
+    public void checkIfOwnerIsRemovedWhenRemovingOwnerFromApartment() {
         long buildingId = persistBuilding("Sofia");
         long apartmentId = persistApartment(buildingId, (short) 1, (short) 1);
         long ownerId = persistOwner();
@@ -309,7 +301,7 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenInvalidApartmentId_whenRemoveOwner_thenThrowException() {
+    public void checkIfExceptionIsThrownWhenRemovingOwnerFromInvalidApartment() {
         long ownerId = persistOwner();
 
         assertThrows(IllegalArgumentException.class,
@@ -317,7 +309,7 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenApartment_whenDelete_thenApartmentIsRemoved() {
+    public void checkIfApartmentIsRemovedWhenDeleted() {
         long buildingId = persistBuilding("Sofia");
         long apartmentId = persistApartment(buildingId, (short) 1, (short) 1);
 
@@ -327,13 +319,13 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenInvalidId_whenDeleteApartment_thenThrowException() {
+    public void checkIfExceptionIsThrownWhenDeletingApartmentWithInvalidId() {
         assertThrows(IllegalArgumentException.class,
                 () -> ApartmentDao.deleteApartment(999));
     }
 
     @Test
-    public void givenApartment_whenGetInfo_thenReturnCorrectInformation() {
+    public void checkIfCorrectInformationIsReturnedWhenGettingApartmentInfo() {
         long buildingId = persistBuilding("Sofia");
         long apartmentId = persistApartment(buildingId, (short) 2, (short) 10);
 
@@ -348,12 +340,12 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenInvalidId_whenGetApartmentInfo_thenReturnNull() {
+    public void checkIfNullIsReturnedWhenGettingApartmentInfoWithInvalidId() {
         assertNull(ApartmentDao.getApartmentInfo(999));
     }
 
     @Test
-    public void givenApartment_whenAddPayment_thenIncreaseTotalPaid() {
+    public void checkIfTotalPaidIsIncreasedWhenAddingPayments() {
         long buildingId = persistBuilding("Sofia");
         long apartmentId = persistApartment(buildingId, (short) 1, (short) 1);
 
@@ -365,13 +357,13 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenInvalidId_whenAddPayment_thenThrowException() {
+    public void checkIfExceptionIsThrownWhenAddingPaymentToInvalidApartment() {
         assertThrows(IllegalArgumentException.class,
                 () -> ApartmentDao.addPayment(999, new BigDecimal("50.00")));
     }
 
     @Test
-    public void givenPaidApartments_whenGetRevenueByCompany_thenReturnTotal() {
+    public void checkIfRevenueIsSummedWhenGettingRevenueByCompany() {
         long buildingId = persistBuilding("Sofia");
 
         long firstApartment = persistApartment(buildingId, (short) 1, (short) 1);
@@ -388,7 +380,7 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenPaidApartments_whenGetPaidByCompany_thenReturnPaidApartments() {
+    public void checkIfOnlyPaidApartmentsAreReturnedWhenGettingPaidByCompany() {
         long buildingId = persistBuilding("Sofia");
         long companyId = getCompanyId(buildingId);
 
@@ -406,7 +398,7 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenPaidApartments_whenGetPaidByBuilding_thenReturnPaidApartments() {
+    public void checkIfOnlyPaidApartmentsAreReturnedWhenGettingPaidByBuilding() {
         long buildingId = persistBuilding("Sofia");
         long anotherBuildingId = persistBuilding("Plovdiv");
 
@@ -423,7 +415,7 @@ class ApartmentDaoTest {
     }
 
     @Test
-    public void givenPaidApartments_whenGetPaidByEmployee_thenReturnPaidApartments() {
+    public void checkIfPaidApartmentsAreReturnedWhenGettingPaidByEmployee() {
         long buildingId = persistBuilding("Sofia");
         long employeeId = getEmployeeId(buildingId);
 
