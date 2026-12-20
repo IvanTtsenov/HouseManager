@@ -54,8 +54,9 @@ public class Main {
             System.out.println("\n--- COMPANIES ---");
             System.out.println("1. Create a company");
             System.out.println("2. Show all companies");
-            System.out.println("3. Update a company");
-            System.out.println("4. Delete a company");
+            System.out.println("3. Show a company by id");
+            System.out.println("4. Update a company");
+            System.out.println("5. Delete a company");
             System.out.println("0. Back");
 
             int choice = readInt("Choose: ");
@@ -71,14 +72,15 @@ public class Main {
                         System.out.println("Company created with id " + company.getId());
                     }
                     case 2 -> printList(CompanyService.getCompanies());
-                    case 3 -> {
+                    case 3 -> System.out.println(CompanyService.getCompany(readLong("Company id: ")));
+                    case 4 -> {
                         long id = readLong("Company id: ");
                         Company company = new Company();
                         company.setName(readText("New name: "));
                         CompanyService.updateCompany(id, company);
                         System.out.println("Company updated.");
                     }
-                    case 4 -> {
+                    case 5 -> {
                         CompanyService.deleteCompany(readLong("Company id: "));
                         System.out.println("Company deleted.");
                     }
